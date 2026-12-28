@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مراجعة دسكريت CSCE 121</title>
+<style>
+:root{--bg:#f6f5f1;--c:#fff;--t:#1c2331;--a:#0f766e;--g:#15803d;--r:#b91c1c;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#11151c;--c:#1b212c;--t:#e8eaf0;--a:#2dd4bf;--g:#4ade80;--r:#f87171}}
+body{margin:0 auto;max-width:42rem;padding:1rem;background:var(--bg);color:var(--t);font:1rem/1.7 system-ui,sans-serif}
+button{display:block;width:100%;margin:.5rem 0;padding:.8rem;border:1px solid #8886;border-radius:.7rem;background:var(--c);color:var(--t);font:inherit;text-align:start;cursor:pointer}
+.en{direction:ltr;text-align:left;unicode-bidi:plaintext}
+.ok{border:2px solid var(--g)}.no{border:2px solid var(--r)}
+.card{background:var(--c);border-radius:.9rem;padding:.2rem 1rem;margin:1rem 0}
+h1,h2{color:var(--a);line-height:1.3}small{opacity:.7}
+</style></head><body><main id="m"></main>
+<script>
+// [title, [summary points], [[question, correct, wrong, wrong...]]]
+const U=[
+["1.1 Propositions",["A proposition is a declarative sentence that is true or false, not both (slide 4).","Operators: ¬ not, ∧ and, ∨ or, ⊕ xor, → if-then, ↔ iff (slides 8–21)."],[
+["Which is a proposition?","2 + 2 = 5","Close the door","x + 1 = 3"],["p → q is false only when…","p is T and q is F","p is F and q is T","both are F"],["T ⊕ T =","F","T"]]],
+["1.2 Equivalences",["Tautology: always true. Contradiction: always false. Contingency: neither (slide 12).","p → q ≡ ¬p ∨ q ≡ ¬q → ¬p (slides 15–18)."],[
+["p ∨ ¬p is a…","tautology","contradiction","contingency"],["¬(p ∨ q) ≡","¬p ∧ ¬q","¬p ∨ ¬q","p ∧ q"],["The contrapositive of p → q","¬q → ¬p","q → p","¬p → ¬q"]]],
+["1.3 Predicates & Quantifiers",["∀x P(x): true for every x. ∃x P(x): true for some x (slides 12–16).","¬∀x P(x) ≡ ∃x ¬P(x) and ¬∃x P(x) ≡ ∀x ¬P(x) (slide 22)."],[
+["Q(x,y): x = y + 3. Q(3,0) is","True","False"],["Negation of ∀x (x² > x)","∃x (x² ≤ x)","∀x (x² ≤ x)","∃x (x² > x)"],["“All ICS students are smart”","∀x (I(x) → S(x))","∀x (I(x) ∧ S(x))","∃x (I(x) → S(x))"]]],
+["2.1 Sets",["A set is an unordered collection; |A| is the number of elements (slides 2, 11).","The power set of S holds all subsets: 2ⁿ of them (slide 12)."],[
+["|P({0,1,2})| =","8","6","3"],["Is ∅ a subset of every set?","Yes","No"],["{1,2,3} and {3,2,1} are","equal","not equal"]]],
+["2.2 Set Operations",["Union ∪, intersection ∩, difference A−B, complement (slides 2–6).","Disjoint: A ∩ B = ∅ (slide 4)."],[
+["{1,2,3} − {2} =","{1,3}","{2}","∅"],["Complement of A ∩ B","Aᶜ ∪ Bᶜ","Aᶜ ∩ Bᶜ","A ∪ B"],["A ∪ ∅ =","A","∅","U"]]],
+["2.3 Functions",["One-to-one: no two inputs share an image. Onto: every co-domain element is hit (slides 6–8).","Only a bijection has an inverse (slides 11–14). (f∘g)(x) = f(g(x)) (slide 17)."],[
+["f(x)=2x+3, g(x)=3x+2. (f∘g)(1) =","13","17","10"],["f(x)=x² on ℝ→ℝ is","neither one-to-one nor onto","one-to-one only","a bijection"],["⌈1.1⌉ =","2","1"]]],
+["2.4 Relations",["Equivalence relation: reflexive, symmetric, transitive (slide 13).","Partial order: reflexive, antisymmetric, transitive (slide 16)."],[
+["≥ on ℤ is","a partial order","an equivalence relation"],["The reflexive closure adds","all missing (a,a)","all missing (b,a)","all pairs"],["In a lattice every pair has","a LUB and a GLB","only a LUB","a loop"]]],
+["2.5 Sequences & Sums",["A sequence is a function on ℕ (slide 5).","Arithmetic: add a constant. Geometric: aᵢ = a·rⁱ (slides 12–14)."],[
+["Next: 3, 6, 11, 18, …","27","25","29"],["Σ i for i = 1..10","55","45","100"],["Σ 2ⁱ for i = 0..3","15","14","16"]]],
+["3.1 Proof Methods",["Direct, exhaustive, by cases (slides 2–7).","Contradiction (indirect): assume the opposite and reach an impossibility (slide 8)."],[
+["Checking every possibility is","exhaustive proof","direct proof","induction"],["To prove “3n+1 even → n odd” by contradiction, assume","3n+1 even and n even","3n+1 odd and n odd"],["∃x P(x) is shown by an","existence proof","universal proof"]]],
+["3.2 Induction & Recursion",["Induction: basis step P(1), then P(k) → P(k+1) (slides 5–10).","Recursive definition: basis + rule using earlier values (slides 46–54)."],[
+["Assuming P(k) is true is called","the induction hypothesis","the basis step","the conclusion"],["f(0)=3, f(n+1)=2f(n)+2. f(2) =","18","8","38"],["Fibonacci f₄ =","3","4","5"]]],
+["4 Number Theory",["a = dq + r with 0 ≤ r < d (slide 5). a ≡ b (mod m) if m divides a−b (slide 8).","Caesar cipher: f(p) = (p+3) mod 26 (slides 16–18)."],[
+["−11 divided by 3: remainder","1","−2","2"],["17 ≡ 5 (mod 6)?","Yes","No"],["Caesar encryption of “HI”","KL","EF","JK"]]],
+["5.1 Graphs",["Simple graph: no loops, no multiple edges (slides 2–11).","Handshaking: sum of degrees = 2e (slide 26). Kₙ joins every pair (slide 52)."],[
+["A graph has 7 edges. Sum of degrees?","14","7","49"],["Edges in K₅","10","5","20"],["A loop is allowed in a","pseudograph","simple graph","multigraph"]]],
+["5.2 Trees",["Tree: connected, undirected, no simple circuits; N vertices → N−1 edges (slides 2, 26).","A leaf has no children. Height = maximum level (slides 30, 38)."],[
+["A tree with 12 vertices has","11 edges","12 edges","13 edges"],["Level of the root","0","1"],["Balanced: all leaves at level","H or H−1","H only","any level"]]],
+["5.3 Euler & Hamilton",["Euler: every edge exactly once. Hamilton: every vertex exactly once (slides 3, 9).","A connected multigraph has an Euler circuit iff all degrees are even (slide 4)."],[
+["Euler path but no circuit: odd-degree vertices =","2","0","4"],["Visiting each vertex once is","Hamilton","Euler"],["Is there a simple test for Hamilton circuits?","No","Yes, even degrees"]]],
+["6 Finite State Machines",["FSM with output: (S, I, O, f, g, s₀) (slide 3).","DFA: one next state per input. NDFA: several possible (slides 13, 20)."],[
+["In M, g is the","output function","transition function","start state"],["A string is accepted if it ends in","a final state","the start state","any state"],["A={0,11}, B={1,10}. Which is in AB?","111","10","00"]]]];
+const m=document.getElementById('m');let done={};
+try{done=JSON.parse(localStorage.getItem('dm')||'{}')}catch(e){}
+function el(tag,text,parent=m,cls){const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;parent.append(e);return e}
+function btn(text,fn,cls){const b=el('button',text,m,cls);b.onclick=fn;return b}
+function home(){m.innerHTML='';el('h1','مراجعة دسكريت · CSCE 121');el('p','اختر جزء. خمّن أول، اقرأ الملخص، ثم الأسئلة تتكرر عليك لين تتقنها.');
+U.forEach((u,i)=>btn((done[i]?'✓ ':'')+u[0],()=>unit(i),'en'))}
+function ask(q,next){m.innerHTML='';btn('↩ الرئيسية',home);el('h2',q[0],m,'en');let picked=false;
+const opts=q.slice(1).sort(()=>Math.random()-.5);
+const bs=opts.map(o=>btn(o,function(){if(picked)return;picked=true;const ok=o===q[1];
+this.classList.add(ok?'ok':'no');bs[opts.indexOf(q[1])].classList.add('ok');
+el('p',ok?'صح ✅':'غلط، راجعها');btn('التالي ←',()=>next(ok))},'en'))}
+function unit(i){const [t,points,qs]=U[i];
+ask(qs[0],()=>{m.innerHTML='';btn('↩ الرئيسية',home);el('h2',t,m,'en');const c=el('div','',m,'card');points.forEach(p=>el('p',p,c,'en'));
+btn('ابدأ الأسئلة',()=>{const queue=[...qs];(function step(){if(!queue.length){done[i]=1;try{localStorage.setItem('dm',JSON.stringify(done))}catch(e){}
+m.innerHTML='';el('h2','أتقنت هذا الجزء 🎉');btn('↩ الرئيسية',home);return}
+ask(queue[0],ok=>{const q=queue.shift();if(!ok)queue.push(q);step()})})()})})}
+home();
+</script></body></html>
