@@ -1,0 +1,763 @@
+<!-- ... existing code ... -->
+    .quiz-feedback.incorrect {
+      background-color: var(--error-bg);
+      color: var(--error-text);
+      border: 1px solid var(--error-border);
+    }
+
+    /* ============================================================
+       MOCK FINAL EXAM STYLES (Q1 - Q6, 50 Marks)
+       ============================================================ */
+    .exam-header-card {
+      background: linear-gradient(135deg, #001845 0%, #00205B 65%, #0D357E 100%);
+      color: #FFFFFF;
+      border: 2px solid var(--uoh-gold);
+      border-radius: 16px;
+      padding: 1.5rem 1.75rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .exam-header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .exam-header-card h3 {
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin-bottom: 0.25rem;
+    }
+
+    .exam-header-card h3 span {
+      color: var(--uoh-gold);
+    }
+
+    .exam-meta-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .exam-meta-pill {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(245, 166, 35, 0.45);
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .sticky-score-bar {
+      position: sticky;
+      top: 62px;
+      z-index: 30;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-accent);
+      border-radius: 12px;
+      padding: 0.85rem 1.25rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .score-breakdown {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      align-items: center;
+    }
+
+    .score-breakdown strong {
+      color: var(--text-primary);
+    }
+
+    .score-total-pill {
+      background-color: var(--uoh-gold);
+      color: #071124;
+      font-weight: 800;
+      font-size: 0.92rem;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+    }
+
+    .exam-part-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin: 2rem 0 0.85rem;
+      padding: 0.65rem 1rem;
+      background-color: var(--bg-surface-elevated);
+      border-left: 5px solid var(--uoh-gold);
+      border-radius: 0 10px 10px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .exam-part-marks {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--badge-text);
+      background: var(--badge-bg);
+      padding: 0.2rem 0.7rem;
+      border-radius: 999px;
+    }
+
+    /* True/False Buttons */
+    .tf-options {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .tf-btn {
+      flex: 1;
+      min-width: 120px;
+      padding: 0.7rem 1rem;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-surface-elevated);
+      color: var(--text-primary);
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .tf-btn:hover:not(:disabled) {
+      border-color: var(--uoh-gold);
+    }
+
+    .tf-btn.correct {
+      background-color: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success-text);
+    }
+
+    .tf-btn.incorrect {
+      background-color: var(--error-bg);
+      border-color: var(--error-border);
+      color: var(--error-text);
+    }
+
+    /* Matching Table */
+    .match-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+    }
+
+    .match-row {
+      display: grid;
+      grid-template-columns: minmax(180px, 1fr) minmax(240px, 1.4fr);
+      gap: 0.85rem;
+      align-items: center;
+      padding: 0.85rem 1rem;
+      background-color: var(--bg-surface-elevated);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+    }
+
+    .match-select {
+      width: 100%;
+      padding: 0.58rem 0.75rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 0.88rem;
+      outline: none;
+    }
+
+    .match-select:focus {
+      border-color: var(--uoh-gold);
+    }
+
+    .match-row.correct {
+      border-color: var(--success-border);
+      background-color: var(--success-bg);
+    }
+
+    .match-row.incorrect {
+      border-color: var(--error-border);
+      background-color: var(--error-bg);
+    }
+
+    @media (max-width: 640px) {
+      .match-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Open-Ended Scratchpad & Model Answer */
+    .scratchpad {
+      width: 100%;
+      min-height: 92px;
+      padding: 0.8rem 0.95rem;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-surface-elevated);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.9rem;
+      resize: vertical;
+      margin-top: 0.5rem;
+      outline: none;
+    }
+
+    .scratchpad:focus {
+      border-color: var(--uoh-gold);
+    }
+
+    .btn-model {
+      margin-top: 0.75rem;
+      background-color: var(--uoh-navy);
+      color: #FFFFFF;
+      border: 1px solid var(--uoh-gold);
+      padding: 0.48rem 0.95rem;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-model:hover {
+      background-color: var(--uoh-gold);
+      color: #071124;
+    }
+
+    .model-answer {
+      display: none;
+      margin-top: 0.85rem;
+      padding: 0.95rem 1.1rem;
+      background-color: var(--bg-surface-elevated);
+      border-left: 4px solid var(--success-border);
+      border-radius: 0 10px 10px 0;
+      font-size: 0.89rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    .model-answer.show {
+      display: block;
+    }
+
+    .model-answer strong {
+      color: var(--text-primary);
+    }
+
+    /* ============================================================
+       FOOTER
+       ============================================================ */
+<!-- ... existing code ... -->
+        <div class="stats-bar">
+          <div class="stat-pill"><strong>5</strong> Chapters</div>
+          <div class="stat-pill"><strong>10</strong> Lecture Decks</div>
+          <div class="stat-pill"><strong>50 Marks</strong> Mock Final Exam</div>
+          <div class="stat-pill"><strong>UoH</strong> GitHub Pages Ready</div>
+        </div>
+<!-- ... existing code ... -->
+        <button class="tab-btn" data-filter="ch4">Ch 4: Number Theory</button>
+        <button class="tab-btn" data-filter="ch5">Ch 5: Graphs &amp; Trees</button>
+        <button class="tab-btn" data-filter="quiz">Mock Final Exam (50 Marks)</button>
+      </div>
+    </div>
+  </nav>
+<!-- ... existing code ... -->
+    <!-- ============================================================
+         INTERACTIVE MOCK FINAL EXAM SECTION (50 MARKS)
+         ============================================================ -->
+    <section id="quiz-section">
+      <div class="exam-header-card">
+        <div class="exam-header-top">
+          <div>
+            <h3>CSCE 121 Final Exam <span>Practice</span></h3>
+            <p style="color:#CBD5E1; font-size:0.9rem;">University of Ha'il • CCSE • Full Interactive Mock Exam Blueprint</p>
+          </div>
+          <button class="btn-slides" id="resetQuizBtn">↻ Reset Exam</button>
+        </div>
+        <div class="exam-meta-pills">
+          <span class="exam-meta-pill">6 Questions</span>
+          <span class="exam-meta-pill">50 Marks Total</span>
+          <span class="exam-meta-pill">Chapters 1–6</span>
+          <span class="exam-meta-pill">Q1–Q3 Auto-Graded (30 Marks)</span>
+          <span class="exam-meta-pill">Q4–Q6 Open Questions (20 Marks)</span>
+        </div>
+      </div>
+
+      <!-- Sticky Auto-Graded Score Tracker -->
+      <div class="sticky-score-bar">
+        <div class="score-breakdown">
+          <span>Q1 MCQs: <strong id="scoreQ1">0</strong>/10</span>
+          <span>•</span>
+          <span>Q2 T/F: <strong id="scoreQ2">0</strong>/10</span>
+          <span>•</span>
+          <span>Q3 Match: <strong id="scoreQ3">0</strong>/10</span>
+        </div>
+        <div class="score-total-pill">Auto-Graded: <span id="quizScore">0</span> / 30 Marks</div>
+      </div>
+
+      <!-- Q1: MCQs (10 Marks) -->
+      <div class="exam-part-title">
+        <span>Question 1: Multiple Choice Questions (MCQs)</span>
+        <span class="exam-part-marks">10 Marks</span>
+      </div>
+      <div id="q1Container"></div>
+
+      <!-- Q2: True / False (10 Marks) -->
+      <div class="exam-part-title">
+        <span>Question 2: True / False</span>
+        <span class="exam-part-marks">10 Marks</span>
+      </div>
+      <div id="q2Container"></div>
+
+      <!-- Q3: Matching Col A - Col B (10 Marks) -->
+      <div class="exam-part-title">
+        <span>Question 3: Matching (Col A – Col B)</span>
+        <span class="exam-part-marks">10 Marks</span>
+      </div>
+      <div class="quiz-card">
+        <p style="font-size:0.9rem; color:var(--text-secondary); margin-bottom:1rem;">
+          Match each term in <strong>Column A</strong> with its correct definition in <strong>Column B</strong> (A–J).
+        </p>
+        <div class="match-grid" id="q3Container"></div>
+        <div style="margin-top:1rem; display:flex; gap:0.75rem; flex-wrap:wrap; align-items:center;">
+          <button class="btn-slides" id="checkMatchBtn">Check Matching Answers</button>
+          <span id="matchStatus" style="font-size:0.88rem; color:var(--text-secondary);"></span>
+        </div>
+      </div>
+
+      <!-- Q4: Open - Miscellaneous (10 Marks) -->
+      <div class="exam-part-title">
+        <span>Question 4: Open — Miscellaneous (متنوع)</span>
+        <span class="exam-part-marks">10 Marks</span>
+      </div>
+
+      <div class="quiz-card">
+        <div class="quiz-q-meta">Q4.a • 2 Marks • Ch 1: Logic &amp; Quantifiers</div>
+        <div class="quiz-question">Write the negation of <code>∀x (P(x) → Q(x))</code> so that no negation symbol is outside a quantifier, and state the contrapositive of <code>p → q</code>.</div>
+        <textarea class="scratchpad" placeholder="Write your solution steps here..."></textarea>
+        <button class="btn-model" onclick="toggleModel(this)">Show Model Answer</button>
+        <div class="model-answer">
+          <strong>Negation:</strong> <code>¬∀x (P(x) → Q(x)) ≡ ∃x ¬(P(x) → Q(x)) ≡ ∃x (P(x) ∧ ¬Q(x))</code><br />
+          <strong>Contrapositive of <code>p → q</code>:</strong> <code>¬q → ¬p</code>
+        </div>
+      </div>
+
+      <div class="quiz-card">
+        <div class="quiz-q-meta">Q4.b • 2 Marks • Ch 2: Set Identities</div>
+        <div class="quiz-question">Using De Morgan's law for sets, simplify <code>(A ∪ Bᶜ)ᶜ</code> and verify the result when <code>U = {1,2,3,4}</code>, <code>A = {1,2}</code>, <code>B = {2,3}</code>.</div>
+        <textarea class="scratchpad" placeholder="Write your solution steps here..."></textarea>
+        <button class="btn-model" onclick="toggleModel(this)">Show Model Answer</button>
+        <div class="model-answer">
+          <strong>Simplification:</strong> <code>(A ∪ Bᶜ)ᶜ = Aᶜ ∩ (Bᶜ)ᶜ = Aᶜ ∩ B</code>.<br />
+          <strong>Verification:</strong> <code>Aᶜ = {3, 4}</code>, so <code>Aᶜ ∩ B = {3}</code>.<br />
+          Check LHS: <code>Bᶜ = {1, 4}</code> → <code>A ∪ Bᶜ = {1, 2, 4}</code> → <code>(A ∪ Bᶜ)ᶜ = {3}</code> ✓
+        </div>
+      </div>
+
+      <div class="quiz-card">
+        <div class="quiz-q-meta">Q4.c • 2 Marks • Ch 4: Modular Arithmetic &amp; Caesar Cipher</div>
+        <div class="quiz-question">Find the quotient <code>q</code> and remainder <code>r</code> when <code>-11</code> is divided by <code>3</code>. Also encrypt the letter <code>'C'</code> (numerical value 2) using the Caesar Shift Cipher <code>f(p) = (p + 3) mod 26</code>.</div>
+        <textarea class="scratchpad" placeholder="Write your solution steps here..."></textarea>
+        <button class="btn-model" onclick="toggleModel(this)">Show Model Answer</button>
+        <div class="model-answer">
+          <strong>Division Algorithm:</strong> <code>-11 = 3(-4) + 1</code> → <code>q = -4</code>, <code>r = 1</code> (since <code>0 ≤ r &lt; 3</code>).<br />
+          <strong>Caesar Cipher:</strong> <code>f(2) = (2 + 3) mod 26 = 5</code>, which corresponds to the letter <strong><code>'F'</code></strong>.
+        </div>
+      </div>
+
+      <div class="quiz-card">
+        <div class="quiz-q-meta">Q4.d • 2 Marks • Ch 2: Relations &amp; Equivalence</div>
+        <div class="quiz-question">List the three properties required for a relation <code>R</code> on a set <code>A</code> to be an <strong>equivalence relation</strong>, and state which property changes to make it a <strong>partial ordering (poset)</strong>.</div>
+        <textarea class="scratchpad" placeholder="Write your solution steps here..."></textarea>
+        <button class="btn-model" onclick="toggleModel(this)">Show Model Answer</button>
+        <div class="model-answer">
+          <strong>Equivalence Relation:</strong> Reflexive, <em>Symmetric</em>, and Transitive.<br />
+          <strong>Partial Ordering (Poset):</strong> Replace <em>Symmetric</em> with <strong>Antisymmetric</strong> (Reflexive, Antisymmetric, and Transitive).
+        </div>
+      </div>
+
+      <div class="quiz-card">
+        <div class="quiz-q-meta">Q4.e • 2 Marks • Ch 3: Mathematical Induction</div>
+        <div class="quiz-question">Outline the <strong>Basis Step</strong> and <strong>Inductive Step</strong> to prove by mathematical induction that <code>1 + 2 + … + n = n(n + 1) / 2</code> for all <code>n ≥ 1</code>.</div>
+        <textarea class="scratchpad" placeholder="Write your solution steps here..."></textarea>
+        <button class="btn-model" onclick="toggleModel(this)">Show Model Answer</button>
+        <div class="model-answer">
+          <strong>Basis Step (n = 1):</strong> LHS = <code>1</code>, RHS = <code>1(1 + 1)/2 = 1</code>. True ✓<br />
+          <strong>Inductive Hypothesis:</strong> Assume <code>1 + 2 + … + k = k(k + 1)/2</code>.<br />
+          <strong>Inductive Step (n = k + 1):</strong> Add <code>(k + 1)</code> to both sides:<br />
+          <code>k(k + 1)/2 + (k + 1) = (k + 1)(k/2 + 1) = (k + 1)(k + 2)/2</code>. True ✓
+        </div>
+      </div>
+
+      <!-- Q5: Open - Ch 5: Graphs & Trees (5 Marks) -->
+      <div class="exam-part-title">
+        <span>Question 5: Open — Ch 5: Graphs &amp; Trees</span>
+        <span class="exam-part-marks">5 Marks</span>
+      </div>
+      <div class="quiz-card">
+        <div class="quiz-q-meta">Q5 • 5 Marks • Ch 5: Graphs &amp; Trees</div>
+        <div class="quiz-question">
+          (a) A connected multigraph <code>G</code> has vertex degrees <code>2, 2, 3, 3, 4</code>. Does <code>G</code> have an <strong>Euler circuit</strong>, an <strong>Euler path</strong> (not a circuit), or neither? Explain why. <em>(2 marks)</em><br />
+          (b) State the main difference between an <strong>Euler path</strong> and a <strong>Hamilton path</strong>. <em>(1 mark)</em><br />
+          (c) A full binary tree has height <code>H = 3</code>. What is the maximum number of leaves it can have? If a tree has <code>N = 12</code> vertices, how many edges does it have? <em>(2 marks)</em>
+        </div>
+        <textarea class="scratchpad" placeholder="Write your answers for (a), (b), and (c) here..."></textarea>
+        <button class="btn-model" onclick="toggleModel(this)">Show Model Answer</button>
+        <div class="model-answer">
+          <strong>(a)</strong> It has an <strong>Euler path (not a circuit)</strong> because it is connected and has <em>exactly two</em> vertices of odd degree (3 and 3).<br />
+          <strong>(b)</strong> An <strong>Euler path</strong> traverses every <em>edge</em> exactly once (vertices may repeat). A <strong>Hamilton path</strong> visits every <em>vertex</em> exactly once (edges may be omitted).<br />
+          <strong>(c)</strong> Maximum leaves = <code>2ᴴ = 2³ = 8</code> leaves. Number of edges = <code>N - 1 = 12 - 1 = 11</code> edges.
+        </div>
+      </div>
+
+      <!-- Q6: Open - Ch 6: FSM (5 Marks) -->
+      <div class="exam-part-title">
+        <span>Question 6: Open — Ch 6: Finite State Machines (FSM)</span>
+        <span class="exam-part-marks">5 Marks</span>
+      </div>
+      <div class="quiz-card">
+        <div class="quiz-q-meta">Q6 • 5 Marks • Ch 6: Finite State Machines</div>
+        <div class="quiz-question">
+          Consider a Deterministic Finite Automaton (DFA) with states <code>S = {s₀, s₁, s₂}</code>, alphabet <code>I = {0, 1}</code>, start state <code>s₀</code>, and accepting (final) state <code>F = {s₂}</code>. Its transition table is given below:
+          <div class="table-wrap" style="margin:0.85rem 0;">
+            <table>
+              <thead>
+                <tr>
+                  <th>State</th>
+                  <th>Input 0</th>
+                  <th>Input 1</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>→ s₀</strong> (start)</td>
+                  <td>s₀</td>
+                  <td>s₁</td>
+                </tr>
+                <tr>
+                  <td><strong>s₁</strong></td>
+                  <td>s₀</td>
+                  <td>s₂</td>
+                </tr>
+                <tr>
+                  <td><strong>* s₂</strong> (accept)</td>
+                  <td>s₂</td>
+                  <td>s₂</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          (a) Trace the input string <code>w = 10110</code> step by step from <code>s₀</code> and determine whether <code>w</code> is <strong>Accepted</strong> or <strong>Rejected</strong>. <em>(3 marks)</em><br />
+          (b) In one sentence, describe the language (set of binary strings) recognized by this FSM. <em>(2 marks)</em>
+        </div>
+        <textarea class="scratchpad" placeholder="Trace each symbol: s0 --(1)--> ..."></textarea>
+        <button class="btn-model" onclick="toggleModel(this)">Show Model Answer</button>
+        <div class="model-answer">
+          <strong>(a) Step-by-step Trace for <code>w = 10110</code>:</strong><br />
+          <code>s₀</code> --(1)--> <code>s₁</code> --(0)--> <code>s₀</code> --(1)--> <code>s₁</code> --(1)--> <code>s₂</code> --(0)--> <code>s₂</code><br />
+          Since the machine ends in <code>s₂ ∈ F</code> (an accepting state), the string <code>10110</code> is <strong>Accepted ✓</strong>.<br />
+          <strong>(b) Language Recognized:</strong> All binary strings containing the substring <code>"11"</code> (two consecutive 1s).
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+<!-- ... existing code ... -->
+    /* 4. INTERACTIVE MOCK FINAL EXAM (Q1 MCQs, Q2 T/F, Q3 Match, Q4-Q6 Open) */
+    const mcqData = [
+      {
+        topic: "Ch 1 • Logic",
+        q: "Which statement is logically equivalent to the conditional p → q?",
+        options: ["q → p (Converse)", "¬p → ¬q (Inverse)", "¬q → ¬p (Contrapositive)", "p ∧ ¬q"],
+        answer: 2,
+        exp: "A conditional p → q is always logically equivalent to its contrapositive ¬q → ¬p."
+      },
+      {
+        topic: "Ch 1 • Quantifiers",
+        q: "By De Morgan's Law for Quantifiers, ¬∀x P(x) is equivalent to:",
+        options: ["∀x ¬P(x)", "∃x ¬P(x)", "¬∃x P(x)", "∃x P(x)"],
+        answer: 1,
+        exp: "¬∀x P(x) ≡ ∃x ¬P(x)."
+      },
+      {
+        topic: "Ch 2 • Sets",
+        q: "Two sets A and B are called disjoint if:",
+        options: ["A ∪ B = U", "A - B = A ∩ B", "A ∩ B = ∅", "A ⊆ B"],
+        answer: 2,
+        exp: "Disjoint sets have no elements in common: A ∩ B = ∅."
+      },
+      {
+        topic: "Ch 2 • Relations",
+        q: "A relation R on a set S is a partial ordering (poset) if it is:",
+        options: [
+          "Reflexive, symmetric, and transitive",
+          "Reflexive, antisymmetric, and transitive",
+          "Symmetric and transitive only",
+          "Antisymmetric and symmetric"
+        ],
+        answer: 1,
+        exp: "Partial orderings are reflexive, antisymmetric, and transitive."
+      },
+      {
+        topic: "Ch 2 • Summations",
+        q: "What is the explicit formula for 1 + 2 + … + n?",
+        options: ["n²", "n(n - 1) / 2", "n(n + 1) / 2", "2ⁿ⁺¹ - 1"],
+        answer: 2,
+        exp: "The arithmetic sum from i = 1 to n is n(n + 1) / 2."
+      },
+      {
+        topic: "Ch 3 • Proofs",
+        q: "Assuming ¬q and deriving a logical contradiction to prove q is called:",
+        options: ["Direct proof", "Exhaustive proof", "Indirect proof (Contradiction)", "Existence proof"],
+        answer: 2,
+        exp: "Proof by contradiction shows ¬q leads to an impossibility."
+      },
+      {
+        topic: "Ch 3 • Induction",
+        q: "In Mathematical Induction, assuming P(k) is true is known as the:",
+        options: ["Basis step", "Inductive hypothesis", "Direct step", "Recursive base"],
+        answer: 1,
+        exp: "The assumption that P(k) holds is the inductive hypothesis."
+      },
+      {
+        topic: "Ch 4 • Number Theory",
+        q: "When -11 is divided by 3 using the Division Algorithm (0 ≤ r < 3), q and r are:",
+        options: ["q = -3, r = -2", "q = -4, r = 1", "q = -3, r = 2", "q = -4, r = -1"],
+        answer: 1,
+        exp: "-11 = 3(-4) + 1, so q = -4 and r = 1."
+      },
+      {
+        topic: "Ch 5 • Trees",
+        q: "How many edges does a tree with N vertices have?",
+        options: ["N", "N + 1", "N - 1", "2N"],
+        answer: 2,
+        exp: "Every tree with N vertices has exactly N - 1 edges."
+      },
+      {
+        topic: "Ch 6 • FSM",
+        q: "A Finite State Machine (DFA) accepts an input string w if, after reading w, it ends in:",
+        options: ["The start state only", "Any state with degree 2", "An accepting (final) state in F", "A dead state"],
+        answer: 2,
+        exp: "An input string is accepted iff processing it terminates in a state belonging to the accepting set F."
+      }
+    ];
+
+    const tfData = [
+      { topic: "Ch 1", q: "The exclusive OR (p ⊕ q) is true when both p and q are true.", answer: false, exp: "False. XOR is true only when exactly one of p or q is true." },
+      { topic: "Ch 1", q: "In operator precedence, negation (¬) binds tighter than conjunction (∧).", answer: true, exp: "True. Precedence order is ¬, ∧, ∨, →, ↔." },
+      { topic: "Ch 2", q: "By De Morgan's Law for sets, (A ∪ B)ᶜ = Aᶜ ∩ Bᶜ.", answer: true, exp: "True. The complement of a union is the intersection of complements." },
+      { topic: "Ch 2", q: "Every equivalence relation must be antisymmetric.", answer: false, exp: "False. Equivalence relations are reflexive, symmetric, and transitive." },
+      { topic: "Ch 3", q: "An exhaustive proof verifies every possible case in a finite domain.", answer: true, exp: "True. Exhaustive proofs check each finite case individually." },
+      { topic: "Ch 3", q: "In strong induction, you are only allowed to assume P(k) to prove P(k + 1).", answer: false, exp: "False. Strong induction assumes P(1) ∧ P(2) ∧ … ∧ P(k)." },
+      { topic: "Ch 4", q: "In the Division Algorithm a = dq + r, the remainder r can be negative.", answer: false, exp: "False. The remainder always satisfies 0 ≤ r < d." },
+      { topic: "Ch 4", q: "The Caesar cipher is a shift cipher with key k = 3.", answer: true, exp: "True. f(p) = (p + 3) mod 26." },
+      { topic: "Ch 5", q: "A binary tree of height H can have at most 2ᴴ leaves.", answer: true, exp: "True. This is Theorem 5 for binary trees." },
+      { topic: "Ch 5", q: "Every connected graph with an Euler circuit must have exactly two odd-degree vertices.", answer: false, exp: "False. An Euler circuit requires ALL vertices to have even degree." }
+    ];
+
+    const matchOptions = [
+      { id: "A", text: "A) A statement that is either True or False, not both" },
+      { id: "B", text: "B) Logical negation of ∀x P(x)" },
+      { id: "C", text: "C) Reflexive + Symmetric + Transitive" },
+      { id: "D", text: "D) Visual diagram of a poset with no loops/transitive edges" },
+      { id: "E", text: "E) f(p) = (p + 3) mod 26" },
+      { id: "F", text: "F) Uses every edge of a graph exactly once" },
+      { id: "G", text: "G) Visits every vertex of a graph exactly once" },
+      { id: "H", text: "H) Connected undirected graph with no simple circuits" },
+      { id: "I", text: "I) All leaves are at level H or H - 1" },
+      { id: "J", text: "J) Abstract model defined by (S, I, f, s₀, F)" }
+    ];
+
+    const matchItems = [
+      { term: "1. Proposition", answer: "A" },
+      { term: "2. ∃x ¬P(x)", answer: "B" },
+      { term: "3. Equivalence Relation", answer: "C" },
+      { term: "4. Hasse Diagram", answer: "D" },
+      { term: "5. Caesar Cipher", answer: "E" },
+      { term: "6. Euler Path", answer: "F" },
+      { term: "7. Hamilton Path", answer: "G" },
+      { term: "8. Tree", answer: "H" },
+      { term: "9. Balanced Tree", answer: "I" },
+      { term: "10. Finite State Machine (DFA)", answer: "J" }
+    ];
+
+    let scoreQ1 = 0, scoreQ2 = 0, scoreQ3 = 0;
+
+    function updateScores() {
+      document.getElementById('scoreQ1').textContent = scoreQ1;
+      document.getElementById('scoreQ2').textContent = scoreQ2;
+      document.getElementById('scoreQ3').textContent = scoreQ3;
+      document.getElementById('quizScore').textContent = scoreQ1 + scoreQ2 + scoreQ3;
+    }
+
+    function toggleModel(btn) {
+      const box = btn.nextElementSibling;
+      const isOpen = box.classList.toggle('show');
+      btn.textContent = isOpen ? 'Hide Model Answer' : 'Show Model Answer';
+    }
+
+    function renderQuiz() {
+      scoreQ1 = 0;
+      scoreQ2 = 0;
+      scoreQ3 = 0;
+      updateScores();
+
+      // Render Q1: MCQs
+      const q1Container = document.getElementById('q1Container');
+      q1Container.innerHTML = '';
+      mcqData.forEach((item, idx) => {
+        const card = document.createElement('div');
+        card.className = 'quiz-card';
+        card.innerHTML = `
+          <div class="quiz-q-meta">Q1.${idx + 1} • ${item.topic} • 1 Mark</div>
+          <div class="quiz-question">${item.q}</div>
+          <div class="quiz-options">
+            ${item.options.map((opt, optIdx) => `
+              <button class="quiz-option" data-q="${idx}" data-opt="${optIdx}">${opt}</button>
+            `).join('')}
+          </div>
+          <div class="quiz-feedback" id="q1fb-${idx}"></div>
+        `;
+        q1Container.appendChild(card);
+      });
+
+      q1Container.querySelectorAll('.quiz-option').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const b = e.currentTarget;
+          const qIdx = Number(b.getAttribute('data-q'));
+          const optIdx = Number(b.getAttribute('data-opt'));
+          const item = mcqData[qIdx];
+          const card = b.closest('.quiz-card');
+          const allBtns = card.querySelectorAll('.quiz-option');
+          const fb = document.getElementById(`q1fb-${qIdx}`);
+
+          allBtns.forEach(x => (x.disabled = true));
+          if (optIdx === item.answer) {
+            b.classList.add('correct');
+            scoreQ1++;
+            fb.className = 'quiz-feedback show correct';
+            fb.textContent = `✓ Correct! ${item.exp}`;
+          } else {
+            b.classList.add('incorrect');
+            allBtns[item.answer].classList.add('correct');
+            fb.className = 'quiz-feedback show incorrect';
+            fb.textContent = `✗ Incorrect. ${item.exp}`;
+          }
+          updateScores();
+        });
+      });
+
+      // Render Q2: True / False
+      const q2Container = document.getElementById('q2Container');
+      q2Container.innerHTML = '';
+      tfData.forEach((item, idx) => {
+        const card = document.createElement('div');
+        card.className = 'quiz-card';
+        card.innerHTML = `
+          <div class="quiz-q-meta">Q2.${idx + 1} • ${item.topic} • 1 Mark</div>
+          <div class="quiz-question">${item.q}</div>
+          <div class="tf-options">
+            <button class="tf-btn" data-q="${idx}" data-val="true">True</button>
+            <button class="tf-btn" data-q="${idx}" data-val="false">False</button>
+          </div>
+          <div class="quiz-feedback" id="q2fb-${idx}"></div>
+        `;
+        q2Container.appendChild(card);
+      });
+
+      q2Container.querySelectorAll('.tf-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const b = e.currentTarget;
+          const qIdx = Number(b.getAttribute('data-q'));
+          const val = b.getAttribute('data-val') === 'true';
+          const item = tfData[qIdx];
+          const card = b.closest('.quiz-card');
+          const allBtns = card.querySelectorAll('.tf-btn');
+          const fb = document.getElementById(`q2fb-${qIdx}`);
+
+          allBtns.forEach(x => (x.disabled = true));
+          if (val === item.answer) {
+            b.classList.add('correct');
+            scoreQ2++;
+            fb.className = 'quiz-feedback show correct';
+            fb.textContent = `✓ Correct! ${item.exp}`;
+          } else {
+            b.classList.add('incorrect');
+            allBtns.forEach(x => {
+              if ((x.getAttribute('data-val') === 'true') === item.answer) x.classList.add('correct');
+            });
+            fb.className = 'quiz-feedback show incorrect';
+            fb.textContent = `✗ Incorrect. ${item.exp}`;
+          }
+          updateScores();
+        });
+      });
+
+      // Render Q3: Matching (Col A - Col B)
+      const q3Container = document.getElementById('q3Container');
+      q3Container.innerHTML = '';
+      document.getElementById('matchStatus').textContent = '';
+
+      matchItems.forEach((item, idx) => {
+        const row = document.createElement('div');
+        row.className = 'match-row';
+        row.id = `match-row-${idx}`;
+        row.innerHTML = `
+          <div><strong>${item.term}</strong></div>
+          <div>
+            <select class="match-select" id="match-sel-${idx}" aria-label="Match for ${item.term}">
+              <option value="">-- Select from Column B --</option>
+              ${matchOptions.map(opt => `<option value="${opt.id}">${opt.text}</option>`).join('')}
+            </select>
+          </div>
+        `;
+        q3Container.appendChild(row);
+      });
+    }
+
+    document.getElementById('checkMatchBtn').addEventListener('click', () => {
+      scoreQ3 = 0;
+      matchItems.forEach((item, idx) => {
+        const sel = document.getElementById(`match-sel-${idx}`);
+        const row = document.getElementById(`match-row-${idx}`);
+        row.classList.remove('correct', 'incorrect');
+        if (sel.value === item.answer) {
+          row.classList.add('correct');
+          scoreQ3++;
+        } else {
+          row.classList.add('incorrect');
+        }
+      });
+      document.getElementById('matchStatus').textContent = `You matched ${scoreQ3} out of 10 correctly.`;
+      updateScores();
+    });
+
+    document.getElementById('resetQuizBtn').addEventListener('click', () => {
+      document.querySelectorAll('.scratchpad').forEach(t => (t.value = ''));
+      document.querySelectorAll('.model-answer').forEach(m => m.classList.remove('show'));
+      document.querySelectorAll('.btn-model').forEach(b => (b.textContent = 'Show Model Answer'));
+      renderQuiz();
+    });
+
+    // Initialize Exam on load
+    renderQuiz();
+  </script>
+</body>
+</html>
