@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSCE 121: Discrete Structures | UoH Study &amp; Mock Exam Hub</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            uoh: {
+              navy: '#002147',
+              navyLight: '#0a3366',
+              navyDark: '#00152e',
+              gold: '#D4AF37',
+              goldLight: '#e5c762',
+              goldDark: '#b08f26',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .tab-active {
+      background-color: #D4AF37;
+      color: #002147;
+      font-weight: 700;
+    }
+    .glass-card {
+      backdrop-filter: blur(8px);
+    }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(212, 175, 55, 0.45); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(212, 175, 55, 0.8); }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200">
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-50 bg-uoh-navy text-white shadow-lg border-b-4 border-uoh-gold">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <!-- Brand / Title -->
+      <div class="flex items-center gap-3 w-full sm:w-auto justify-between sm:justify-start">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-uoh-gold text-uoh-navy flex items-center justify-center font-extrabold text-lg shadow">
+            121
+          </div>
+          <div>
+            <h1 class="text-base sm:text-lg font-extrabold tracking-tight leading-tight">
+              CSCE 121: Discrete Structures
+            </h1>
+            <p class="text-xs text-uoh-gold font-medium">
+              University of Ha'il &bull; CCSE Interactive Study &amp; Mock Exam Hub
+            </p>
+          </div>
+        </div>
+        <!-- Mobile Theme Toggle -->
+        <button id="themeToggleMobile" type="button" aria-label="Toggle Dark Mode"
+          class="sm:hidden p-2 rounded-xl bg-uoh-navyLight border border-uoh-gold/40 hover:bg-uoh-gold hover:text-uoh-navy transition">
+          <span id="themeIconMobile">🌙</span>
+        </button>
+      </div>
+
+      <!-- Navigation Tabs & Desktop Theme Toggle -->
+      <div class="flex items-center gap-2 w-full sm:w-auto overflow-x-auto pb-1 sm:pb-0">
+        <nav class="flex items-center gap-1.5 bg-uoh-navyDark/70 p-1 rounded-xl border border-white/10">
+          <button data-tab="exam" class="nav-tab tab-active whitespace-nowrap px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm transition">
+            📝 Final Exam (50m)
+          </button>
+          <button data-tab="practice" class="nav-tab text-white/90 hover:bg-white/10 whitespace-nowrap px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm transition">
+            ♾️ Infinite Loop
+          </button>
+          <button data-tab="summary" class="nav-tab text-white/90 hover:bg-white/10 whitespace-nowrap px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm transition">
+            📚 Ch 1–6 Summary
+          </button>
+        </nav>
+        <button id="themeToggleDesktop" type="button" aria-label="Toggle Dark Mode"
+          class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-uoh-navyLight border border-uoh-gold/40 hover:bg-uoh-gold hover:text-uoh-navy text-xs font-semibold transition">
+          <span id="themeIconDesktop">🌙</span>
+          <span id="themeLabelDesktop">Dark</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Notification Banner (Toast replacement for alert) -->
+  <div id="toastBox" class="fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-xl bg-uoh-navy text-white border-l-4 border-uoh-gold shadow-2xl px-4 py-3 text-sm font-medium"></div>
+
+  <!-- Main Content Container -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- ==================== TAB 1: FINAL EXAM SIMULATOR ==================== -->
+    <section id="tab-exam" class="space-y-6">
+      <!-- Exam Header / Control Bar -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-md border border-slate-200 dark:border-slate-800 p-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-uoh-navy/10 dark:bg-uoh-gold/20 text-uoh-navy dark:text-uoh-gold text-xs font-bold mb-2">
+            <span>FINAL EXAM BLUEPRINT</span>
+            <span>&bull;</span>
+            <span>CHAPTERS 1–6</span>
+            <span>&bull;</span>
+            <span>50 MARKS</span>
+          </div>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-uoh-navy dark:text-white">
+            CSCE 121 Mock Final Exam Simulator
+          </h2>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
+            Matches the 6-question exam structure: Q1 MCQs (10), Q2 T/F (10), Q3 Matching (10), Q4 Mixed Open (10), Q5 Ch 5 Graphs &amp; Trees (5), Q6 Ch 6 FSM (5).
+          </p>
+        </div>
+
+        <!-- Timer & Action Buttons -->
+        <div class="flex flex-wrap items-center gap-3">
+          <div class="flex items-center gap-2 bg-uoh-navy text-white px-4 py-2.5 rounded-xl border border-uoh-gold/50 shadow-inner">
+            <span class="text-uoh-gold text-sm font-semibold">⏱ Time Left:</span>
+            <span id="examTimer" class="font-mono text-lg font-extrabold tracking-wider">90:00</span>
+            <button id="toggleTimerBtn" type="button" class="ml-1 text-xs px-2 py-1 rounded-lg bg-white/15 hover:bg-white/25 transition">Pause</button>
+          </div>
+          <button id="gradeExamBtn" type="button"
+            class="px-5 py-2.5 rounded-xl bg-uoh-gold hover:bg-uoh-goldLight text-uoh-navy font-bold text-sm shadow transition">
+            ✅ Grade Q1–Q3
+          </button>
+          <button id="newExamBtn" type="button"
+            class="px-4 py-2.5 rounded-xl bg-uoh-navy hover:bg-uoh-navyLight text-white font-semibold text-sm border border-uoh-gold/40 shadow transition">
+            🔄 Reset / New Exam
+          </button>
+        </div>
+      </div>
+
+      <!-- Auto-Grade Score Summary (Hidden until graded) -->
+      <div id="examScoreCard" class="hidden rounded-2xl bg-gradient-to-r from-uoh-navy to-uoh-navyLight text-white p-5 shadow-lg border-2 border-uoh-gold">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h3 class="text-lg font-extrabold text-uoh-gold">Auto-Graded Result (Q1 – Q3)</h3>
+            <p id="examScoreBreakdown" class="text-sm text-slate-200 mt-1"></p>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="text-right">
+              <div class="text-xs uppercase tracking-wider text-uoh-gold font-semibold">Objective Score</div>
+              <div id="examScoreTotal" class="text-3xl font-extrabold">0 / 30</div>
+            </div>
+          </div>
+        </div>
+        <p class="text-xs text-slate-300 mt-3">
+          * For Q4 (10m), Q5 (5m), and Q6 (5m), reveal the step-by-step model answers below to self-grade the remaining 20 marks.
+        </p>
+      </div>
+
+      <!-- Q1: MCQs (10 marks) -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-md border border-slate-200 dark:border-slate-800 overflow-hidden">
+        <div class="bg-uoh-navy text-white px-5 py-3 flex items-center justify-between">
+          <h3 class="font-bold text-base">Question 1: Multiple Choice Questions (MCQs)</h3>
+          <span class="px-2.5 py-0.5 rounded-full bg-uoh-gold text-uoh-navy text-xs font-extrabold">10 Marks</span>
+        </div>
+        <div id="examQ1Container" class="p-5 space-y-5"></div>
+      </div>
+
+      <!-- Q2: True / False (10 marks) -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-md border border-slate-200 dark:border-slate-800 overflow-hidden">
+        <div class="bg-uoh-navy text-white px-5 py-3 flex items-center justify-between">
+          <h3 class="font-bold text-base">Question 2: True or False</h3>
+          <span class="px-2.5 py-0.5 rounded-full bg-uoh-gold text-uoh-navy text-xs font-extrabold">10 Marks</span>
+        </div>
+        <div id="examQ2Container" class="p-5 space-y-4"></div>
+      </div>
+
+      <!-- Q3: Matching Column A to Column B (10 marks) -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-md border border-slate-200 dark:border-slate-800 overflow-hidden">
+        <div class="bg-uoh-navy text-white px-5 py-3 flex items-center justify-between">
+          <h3 class="font-bold text-base">Question 3: Match Column A with Column B</h3>
+          <span class="px-2.5 py-0.5 rounded-full bg-uoh-gold text-uoh-navy text-xs font-extrabold">10 Marks</span>
+        </div>
+        <div id="examQ3Container" class="p-5"></div>
+      </div>
+
+      <!-- Q4: Mixed Open Questions (10 marks) -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-md border border-slate-200 dark:border-slate-800 overflow-hidden">
+        <div class="bg-uoh-navy text-white px-5 py-3 flex items-center justify-between">
+          <h3 class="font-bold text-base">Question 4: Mixed Open Questions (Logic, Number Theory, Induction, Relations)</h3>
+          <span class="px-2.5 py-0.5 rounded-full bg-uoh-gold text-uoh-navy text-xs font-extrabold">10 Marks</span>
+        </div>
+        <div id="examQ4Container" class="p-5 space-y-5"></div>
+      </div>
+
+      <!-- Q5: Chapter 5 Graphs & Trees (5 marks) -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-md border border-slate-200 dark:border-slate-800 overflow-hidden">
+        <div class="bg-uoh-navy text-white px-5 py-3 flex items-center justify-between">
+          <h3 class="font-bold text-base">Question 5: Chapter 5 &mdash; Graphs &amp; Trees</h3>
+          <span class="px-2.5 py-0.5 rounded-full bg-uoh-gold text-uoh-navy text-xs font-extrabold">5 Marks</span>
+        </div>
+        <div id="examQ5Container" class="p-5 space-y-5"></div>
+      </div>
+
+      <!-- Q6: Chapter 6 Finite State Machines (5 marks) -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-md border border-slate-200 dark:border-slate-800 overflow-hidden">
+        <div class="bg-uoh-navy text-white px-5 py-3 flex items-center justify-between">
+          <h3 class="font-bold text-base">Question 6: Chapter 6 &mdash; Finite State Machines (FSM)</h3>
+          <span class="px-2.5 py-0.5 rounded-full bg-uoh-gold text-uoh-navy text-xs font-extrabold">5 Marks</span>
+        </div>
+        <div id="examQ6Container" class="p-5 space-y-5"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: INFINITE LOOP PRACTICE ==================== -->
+    <section id="tab-practice" class="hidden space-y-6">
+      <!-- Stats & Filter Bar -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-md border border-slate-200 dark:border-slate-800 p-5 space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-uoh-navy dark:text-white">
+              ♾️ Infinite Loop Practice Engine
+            </h2>
+            <p class="text-sm text-slate-600 dark:text-slate-400">
+              Endless randomized questions with instant explanations across all 6 chapters.
+            </p>
+          </div>
+          <!-- Streak & Accuracy -->
+          <div class="flex flex-wrap items-center gap-3">
+            <div class="px-4 py-2 rounded-xl bg-amber-50 dark:bg-amber-900/20 border border-uoh-gold/50 text-center">
+              <div class="text-[11px] uppercase font-bold text-amber-700 dark:text-uoh-gold">Streak</div>
+              <div id="practiceStreak" class="text-xl font-extrabold text-uoh-navy dark:text-white">🔥 0</div>
+            </div>
+            <div class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-center">
+              <div class="text-[11px] uppercase font-bold text-slate-600 dark:text-slate-300">Accuracy</div>
+              <div id="practiceAccuracy" class="text-xl font-extrabold text-uoh-navy dark:text-white">0%</div>
+            </div>
+            <div class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-center">
+              <div class="text-[11px] uppercase font-bold text-slate-600 dark:text-slate-300">Solved</div>
+              <div id="practiceSolved" class="text-xl font-extrabold text-uoh-navy dark:text-white">0</div>
+            </div>
+            <button id="resetPracticeBtn" type="button" class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 transition">
+              Reset Stats
+            </button>
+          </div>
+        </div>
+
+        <!-- Chapter Filter Chips -->
+        <div id="chapterFilters" class="flex flex-wrap gap-2 pt-2 border-t border-slate-200 dark:border-slate-800"></div>
+      </div>
+
+      <!-- Active Practice Card -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-lg border border-slate-200 dark:border-slate-800 p-6 max-w-4xl mx-auto">
+        <div class="flex items-center justify-between gap-2 mb-4">
+          <span id="practiceBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-uoh-navy text-uoh-gold">Chapter</span>
+          <span id="practiceTypeBadge" class="text-xs font-semibold text-slate-500 dark:text-slate-400">MCQ</span>
+        </div>
+        <h3 id="practiceQuestionText" class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white leading-relaxed mb-6">
+          Loading question...
+        </h3>
+        <div id="practiceOptions" class="space-y-3"></div>
+        <div id="practiceFeedback" class="hidden mt-5 rounded-xl p-4 border text-sm leading-relaxed"></div>
+        <div class="mt-6 flex justify-end">
+          <button id="nextPracticeBtn" type="button"
+            class="px-6 py-2.5 rounded-xl bg-uoh-navy hover:bg-uoh-navyLight text-white font-bold text-sm border border-uoh-gold/50 shadow transition">
+            Next Question &rarr;
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: CHAPTERS 1-6 SUMMARY REFERENCE ==================== -->
+    <section id="tab-summary" class="hidden space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-md border border-slate-200 dark:border-slate-800 p-5">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-uoh-navy dark:text-white">
+              📚 Chapters 1–6 Summary Reference
+            </h2>
+            <p class="text-sm text-slate-600 dark:text-slate-400">
+              Concise definitions, theorems, formulas, and worked examples from all CSCE 121 chapters.
+            </p>
+          </div>
+          <div class="w-full md:w-80 relative">
+            <input id="summarySearch" type="text" placeholder="Search definitions, formulas, terms..."
+              class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-uoh-gold" />
+            <span class="absolute left-3 top-2.5 text-slate-400">🔍</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="summaryContainer" class="space-y-4"></div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="mt-12 border-t border-slate-200 dark:border-slate-800 py-6 text-center text-xs text-slate-500 dark:text-slate-400">
+    CSCE 121: Discrete Structures &bull; University of Ha'il (UoH) Study Hub &bull; Offline-ready single-file HTML
+  </footer>
+
+  <!-- ==================== APPLICATION JAVASCRIPT ==================== -->
+  <script>
+    // ---------- UTILITY HELPERS ----------
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      box.textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => box.classList.add('hidden'), 3200);
+    }
+
+    // ---------- DARK / LIGHT THEME ----------
+    function applyTheme(isDark) {
+      const html = document.documentElement;
+      html.classList.toggle('dark', isDark);
+      localStorage.setItem('csce121_theme', isDark ? 'dark' : 'light');
+      document.getElementById('themeIconMobile').textContent = isDark ? '☀️' : '🌙';
+      document.getElementById('themeIconDesktop').textContent = isDark ? '☀️' : '🌙';
+      document.getElementById('themeLabelDesktop').textContent = isDark ? 'Light' : 'Dark';
+    }
+    const savedTheme = localStorage.getItem('csce121_theme');
+    applyTheme(savedTheme === 'dark');
+    document.getElementById('themeToggleMobile').addEventListener('click', () => applyTheme(!document.documentElement.classList.contains('dark')));
+    document.getElementById('themeToggleDesktop').addEventListener('click', () => applyTheme(!document.documentElement.classList.contains('dark')));
+
+    // ---------- TAB NAVIGATION ----------
+    const tabs = document.querySelectorAll('.nav-tab');
+    tabs.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        tabs.forEach(b => {
+          b.classList.remove('tab-active');
+          b.classList.add('text-white/90', 'hover:bg-white/10');
+        });
+        btn.classList.add('tab-active');
+        btn.classList.remove('text-white/90', 'hover:bg-white/10');
+        ['exam', 'practice', 'summary'].forEach(id => {
+          document.getElementById(`tab-${id}`).classList.toggle('hidden', id !== target);
+        });
+      });
+    });
+
+    // ---------- QUESTION BANKS (CHAPTERS 1-6) ----------
+    const CHAPTERS = [
+      'Ch 1: Logic',
+      'Ch 2: Sets & Relations',
+      'Ch 3: Induction & Proofs',
+      'Ch 4: Number Theory',
+      'Ch 5: Graphs & Trees',
+      'Ch 6: FSM'
+    ];
+
+    const MCQ_BANK = [
+      // Ch 1: Logic
+      {
+        ch: 'Ch 1: Logic',
+        q: 'Which logical equivalence represents De Morgan\'s Law for ¬(p ∧ q)?',
+        options: ['¬p ∨ ¬q', '¬p ∧ ¬q', 'p ∨ ¬q', '¬p → q'],
+        ans: 0,
+        exp: 'De Morgan\'s Law states that the negation of a conjunction is the disjunction of the negations: ¬(p ∧ q) ≡ ¬p ∨ ¬q.'
+      },
+      {
+        ch: 'Ch 1: Logic',
+        q: 'What is the contrapositive of the conditional statement p → q?',
+        options: ['¬q → ¬p', 'q → p', '¬p → ¬q', 'p ∧ ¬q'],
+        ans: 0,
+        exp: 'The contrapositive of p → q is ¬q → ¬p, which is always logically equivalent to the original implication.'
+      },
+      {
+        ch: 'Ch 1: Logic',
+        q: 'When is the implication p → q FALSE?',
+        options: ['p is True and q is False', 'p is False and q is True', 'Both p and q are False', 'Both p and q are True'],
+        ans: 0,
+        exp: 'A conditional statement p → q is only false when the hypothesis p is true and the conclusion q is false.'
+      },
+      {
+        ch: 'Ch 1: Logic',
+        q: 'What is the negation of ∀x P(x)?',
+        options: ['∃x ¬P(x)', '∀x ¬P(x)', '¬∃x P(x)', '∃x P(x)'],
+        ans: 0,
+        exp: 'By De Morgan\'s Law for quantifiers, ¬∀x P(x) ≡ ∃x ¬P(x).'
+      },
+      // Ch 2: Sets, Functions, Relations, Sequences
+      {
+        ch: 'Ch 2: Sets & Relations',
+        q: 'If a set A has 4 elements, how many elements are in its power set P(A)?',
+        options: ['16', '8', '12', '4'],
+        ans: 0,
+        exp: 'The cardinality of the power set of a set with n elements is |P(A)| = 2^n. For n = 4, 2^4 = 16.'
+      },
+      {
+        ch: 'Ch 2: Sets & Relations',
+        q: 'A function f: A → B is called a bijection if it is:',
+        options: ['Both one-to-one and onto', 'Only one-to-one', 'Only onto', 'Neither one-to-one nor onto'],
+        ans: 0,
+        exp: 'A bijection is a function that is both injective (one-to-one) and surjective (onto).'
+      },
+      {
+        ch: 'Ch 2: Sets & Relations',
+        q: 'Which three properties must an equivalence relation satisfy?',
+        options: ['Reflexive, symmetric, transitive', 'Reflexive, antisymmetric, transitive', 'Irreflexive, symmetric, transitive', 'Symmetric, antisymmetric, transitive'],
+        ans: 0,
+        exp: 'An equivalence relation is defined as a relation that is reflexive, symmetric, and transitive.'
+      },
+      {
+        ch: 'Ch 2: Sets & Relations',
+        q: 'What is the sum of the first n positive integers: 1 + 2 + ... + n?',
+        options: ['n(n + 1)/2', 'n(n − 1)/2', 'n²', '2n + 1'],
+        ans: 0,
+        exp: 'The closed-form arithmetic sum formula is Σ(k=1 to n) k = n(n + 1)/2.'
+      },
+      // Ch 3: Proofs, Induction & Recursion
+      {
+        ch: 'Ch 3: Induction & Proofs',
+        q: 'In mathematical induction, the step proving P(k) → P(k + 1) is called the:',
+        options: ['Inductive step', 'Basis step', 'Contradiction step', 'Recursive base'],
+        ans: 0,
+        exp: 'The basis step proves P(1) (or base value), and the inductive step proves P(k) → P(k + 1).'
+      },
+      {
+        ch: 'Ch 3: Induction & Proofs',
+        q: 'A proof that assumes ¬q to derive a contradiction (such as p ∧ ¬p) is called:',
+        options: ['Proof by contradiction', 'Direct proof', 'Vacuous proof', 'Proof by exhaustion'],
+        ans: 0,
+        exp: 'Proof by contradiction assumes the negation of what we want to prove and shows it leads to a logical contradiction.'
+      },
+      // Ch 4: Number Theory
+      {
+        ch: 'Ch 4: Number Theory',
+        q: 'What are the quotient (q) and remainder (r) when −11 is divided by 3?',
+        options: ['q = −4, r = 1', 'q = −3, r = −2', 'q = −3, r = 2', 'q = −4, r = 2'],
+        ans: 0,
+        exp: 'By the Division Algorithm, a = dq + r with 0 ≤ r < d. Since −11 = 3(−4) + 1 and 0 ≤ 1 < 3, q = −4 and r = 1.'
+      },
+      {
+        ch: 'Ch 4: Number Theory',
+        q: 'Which of the following is congruent to 5 modulo 17?',
+        options: ['−29', '80', '103', '−122'],
+        ans: 0,
+        exp: 'Compute a − 5: −29 − 5 = −34 = 17(−2), so 17 | (−29 − 5). Thus −29 ≡ 5 (mod 17).'
+      },
+      {
+        ch: 'Ch 4: Number Theory',
+        q: 'In the Caesar cipher f(p) = (p + 3) mod 26, what is the inverse decryption function?',
+        options: ['f⁻¹(p) = (p − 3) mod 26', 'f⁻¹(p) = (p + 3) mod 26', 'f⁻¹(p) = (3p) mod 26', 'f⁻¹(p) = (p − 26) mod 3'],
+        ans: 0,
+        exp: 'To decrypt a shift cipher with key k = 3, shift back by 3: f⁻¹(p) = (p − 3) mod 26.'
+      },
+      {
+        ch: 'Ch 4: Number Theory',
+        q: 'For the linear congruential generator x_{n+1} = (7x_n + 4) mod 9 with x_0 = 3, what is x_1?',
+        options: ['7', '8', '6', '1'],
+        ans: 0,
+        exp: 'x_1 = (7·3 + 4) mod 9 = 25 mod 9 = 7.'
+      },
+      {
+        ch: 'Ch 4: Number Theory',
+        q: 'For a hashing function h(k) = k mod 11, what is h(144)?',
+        options: ['1', '0', '3', '7'],
+        ans: 0,
+        exp: '144 = 11 × 13 + 1, so 144 mod 11 = 1.'
+      },
+      // Ch 5: Graphs & Trees
+      {
+        ch: 'Ch 5: Graphs & Trees',
+        q: 'By the Handshaking Theorem, the sum of the degrees of all vertices in an undirected graph with e edges is:',
+        options: ['2e', 'e', 'e²', 'e − 1'],
+        ans: 0,
+        exp: 'Each edge contributes 2 to the total sum of vertex degrees (a loop contributes 2 to its vertex degree), so Σ deg(v) = 2e.'
+      },
+      {
+        ch: 'Ch 5: Graphs & Trees',
+        q: 'A connected multigraph has an Euler circuit if and only if:',
+        options: ['Every vertex has an even degree', 'Exactly two vertices have odd degree', 'Every vertex has degree ≥ n/2', 'It has no simple circuits'],
+        ans: 0,
+        exp: 'An Euler circuit visits every edge once and returns to the start; this requires every vertex to have even degree.'
+      },
+      {
+        ch: 'Ch 5: Graphs & Trees',
+        q: 'Which graph type allows undirected edges, multiple edges, AND loops?',
+        options: ['Pseudograph', 'Simple graph', 'Multigraph', 'Simple directed graph'],
+        ans: 0,
+        exp: 'A pseudograph allows undirected edges with both multiple (parallel) edges and self-loops.'
+      },
+      {
+        ch: 'Ch 5: Graphs & Trees',
+        q: 'A tree with N vertices always has how many edges?',
+        options: ['N − 1', 'N', 'N + 1', '2N'],
+        ans: 0,
+        exp: 'By Theorem 2 (Trees), every tree with N vertices has exactly N − 1 edges.'
+      },
+      {
+        ch: 'Ch 5: Graphs & Trees',
+        q: 'What is the maximum number of leaves in a binary tree of height H?',
+        options: ['2^H', '2H', 'H²', '2^(H−1)'],
+        ans: 0,
+        exp: 'By Theorem 5, there are at most 2^H leaves in a binary tree of height H.'
+      },
+      // Ch 6: Finite State Machines
+      {
+        ch: 'Ch 6: FSM',
+        q: 'In the FSM definition M = (S, I, O, f, g, s₀), what does the function g represent?',
+        options: ['Output function', 'Transition function', 'Initial state', 'Set of final states'],
+        ans: 0,
+        exp: 'In an FSM with output, f is the transition function (state, input → new state) and g is the output function (state, input → output).'
+      },
+      {
+        ch: 'Ch 6: FSM',
+        q: 'How are final (accepting) states indicated in a finite-state automaton state diagram?',
+        options: ['Double circles', 'Dashed squares', 'Thick arrows', 'Triangles'],
+        ans: 0,
+        exp: 'In state diagrams for DFAs/NDFAs, accepting (final) states are drawn with double circles.'
+      },
+      {
+        ch: 'Ch 6: FSM',
+        q: 'If A = {0, 11} and B = {1, 10}, which string is in the concatenation AB?',
+        options: ['1110', '100', '11011', '011'],
+        ans: 0,
+        exp: 'AB = {xy : x ∈ A, y ∈ B} = {01, 010, 111, 1110}. So 1110 ∈ AB.'
+      },
+      {
+        ch: 'Ch 6: FSM',
+        q: 'What is the key difference between a DFA and an NDFA?',
+        options: [
+          'In an NDFA, a (state, input) pair can transition to a set of states (f: S × I → P(S))',
+          'A DFA has an output function g, while an NDFA does not',
+          'An NDFA cannot have final states',
+          'A DFA cannot recognize regular languages'
+        ],
+        ans: 0,
+        exp: 'In a DFA, each (state, input) gives a unique next state. In an NDFA, it maps to a subset of states P(S).'
+      }
+    ];
+
+    const TF_BANK = [
+      { ch: 'Ch 1: Logic', s: 'A tautology is a compound proposition that is always TRUE regardless of truth values.', ans: true, exp: 'By definition, a tautology is always true in every row of its truth table.' },
+      { ch: 'Ch 1: Logic', s: 'The converse of p → q is logically equivalent to p → q.', ans: false, exp: 'The converse (q → p) is NOT equivalent to p → q. The contrapositive (¬q → ¬p) is.' },
+      { ch: 'Ch 2: Sets & Relations', s: 'For any sets A and B, A × B = B × A.', ans: false, exp: 'Cartesian product is not commutative unless A = B or one of the sets is empty.' },
+      { ch: 'Ch 2: Sets & Relations', s: 'A partial ordering relation must be reflexive, antisymmetric, and transitive.', ans: true, exp: 'Equivalence relations use symmetry; partial orders use antisymmetry.' },
+      { ch: 'Ch 3: Induction & Proofs', s: 'In strong induction, the inductive hypothesis may assume P(j) holds for all 1 ≤ j ≤ k.', ans: true, exp: 'Strong induction assumes all previous cases up to k hold when proving P(k + 1).' },
+      { ch: 'Ch 4: Number Theory', s: '3 divides 7 because 7 = 3 × 2 + 1.', ans: false, exp: 'a | b requires an exact integer c such that b = ac (remainder 0). Thus 3 ∤ 7.' },
+      { ch: 'Ch 4: Number Theory', s: 'In modular arithmetic, the remainder r in a = dq + r can be negative.', ans: false, exp: 'The Division Algorithm strictly requires 0 ≤ r < d, so r is never negative.' },
+      { ch: 'Ch 4: Number Theory', s: '17 ≡ 5 (mod 6) because 6 divides (17 − 5) = 12.', ans: true, exp: '17 − 5 = 12 = 6 × 2, so 6 | (17 − 5) holds.' },
+      { ch: 'Ch 5: Graphs & Trees', s: 'A loop at a vertex contributes 2 to the degree of that vertex.', ans: true, exp: 'In an undirected graph, each loop adds 2 to the vertex degree.' },
+      { ch: 'Ch 5: Graphs & Trees', s: 'A connected multigraph with exactly two vertices of odd degree has an Euler circuit.', ans: false, exp: 'It has an Euler PATH, not an Euler circuit. An Euler circuit requires all vertices to have even degree.' },
+      { ch: 'Ch 5: Graphs & Trees', s: 'A Hamilton circuit visits every vertex exactly once and returns to the starting vertex.', ans: true, exp: 'Euler covers every edge once; Hamilton visits every vertex once.' },
+      { ch: 'Ch 5: Graphs & Trees', s: 'A tree is a connected undirected graph with no simple circuits.', ans: true, exp: 'This is the exact definition of a tree (Definition 1, Ch 11).' },
+      { ch: 'Ch 6: FSM', s: 'Finite-state automata (DFA and NDFA) do not produce output strings.', ans: true, exp: 'They are finite-state machines with no output, used for language recognition.' },
+      { ch: 'Ch 6: FSM', s: 'Two finite-state automata are called equivalent if they recognize the same language.', ans: true, exp: 'L(M1) = L(M2) means M1 and M2 are equivalent automata.' }
+    ];
+
+    const MATCH_BANK = [
+      { a: 'Handshaking Theorem', b: 'Σ deg(v) = 2e for an undirected graph' },
+      { a: 'Euler Circuit', b: 'Visits every edge exactly once and returns to start' },
+      { a: 'Hamilton Path', b: 'Visits every vertex exactly once' },
+      { a: 'Tree', b: 'Connected undirected graph with no simple circuits' },
+      { a: 'Binary Tree Max Leaves', b: 'At most 2^H leaves for height H' },
+      { a: 'Division Algorithm', b: 'a = dq + r with 0 ≤ r < d' },
+      { a: 'Congruence mod m', b: 'a ≡ b (mod m) iff m divides (a − b)' },
+      { a: 'Caesar Cipher', b: 'f(p) = (p + 3) mod 26' },
+      { a: 'DFA Transition', b: 'f: S × I → S (unique next state)' },
+      { a: 'NDFA Transition', b: 'f: S × I → P(S) (set of next states)' },
+      { a: 'Contrapositive', b: '¬q → ¬p (equivalent to p → q)' },
+      { a: 'Equivalence Relation', b: 'Reflexive, symmetric, and transitive' }
+    ];
+
+    const OPEN_Q4 = [
+      {
+        title: 'Part A (3 Marks) — Division Algorithm & Modular Congruence',
+        prompt: 'Find the quotient q and remainder r when a = −111 is divided by d = 11. Then determine whether 80 ≡ 5 (mod 17).',
+        answer: '1) Division Algorithm: −111 = 11q + r with 0 ≤ r < 11.\nSince 11 × (−11) = −121, we get −111 = 11(−11) + 10.\nTherefore, q = −11 and r = 10.\n\n2) Congruence: Check if 17 | (80 − 5).\n80 − 5 = 75. Since 75 / 17 is not an integer (17 × 4 = 68, remainder 7), 17 ∤ 75.\nTherefore, 80 ≢ 5 (mod 17).'
+      },
+      {
+        title: 'Part B (3 Marks) — Caesar Cipher Encryption',
+        prompt: 'Encrypt the word "HELLO" using the Caesar shift cipher f(p) = (p + 3) mod 26 (where A=0, B=1, ..., Z=25).',
+        answer: 'Map letters to numbers:\nH = 7, E = 4, L = 11, L = 11, O = 14\n\nApply f(p) = (p + 3) mod 26:\n7 + 3 = 10 → K\n4 + 3 = 7 → H\n11 + 3 = 14 → O\n11 + 3 = 14 → O\n14 + 3 = 17 → R\n\nEncrypted message: "KHOOR".'
+      },
+      {
+        title: 'Part C (4 Marks) — Mathematical Induction',
+        prompt: 'State the Basis Step and Inductive Step needed to prove: 1 + 2 + 3 + ... + n = n(n + 1)/2 for all positive integers n ≥ 1.',
+        answer: 'Basis Step (n = 1):\nLHS = 1, RHS = 1(1 + 1)/2 = 2/2 = 1. LHS = RHS, so P(1) is true.\n\nInductive Hypothesis:\nAssume P(k) holds: 1 + 2 + ... + k = k(k + 1)/2.\n\nInductive Step (prove P(k + 1)):\n1 + 2 + ... + k + (k + 1) = k(k + 1)/2 + (k + 1)\n= (k + 1)(k/2 + 1) = (k + 1)(k + 2)/2.\nThis matches the formula for n = k + 1, completing the proof.'
+      }
+    ];
+
+    const OPEN_Q5 = [
+      {
+        title: 'Part A (2.5 Marks) — Handshaking Theorem & Euler Circuit',
+        prompt: 'An undirected graph has 6 vertices with degrees: 2, 2, 4, 4, 4, 4. Find the number of edges e, and determine whether the graph has an Euler circuit (assuming it is connected).',
+        answer: 'Sum of degrees = 2 + 2 + 4 + 4 + 4 + 4 = 20.\nBy the Handshaking Theorem: Σ deg(v) = 2e ⇒ 2e = 20 ⇒ e = 10 edges.\n\nSince the graph is connected and EVERY vertex has an EVEN degree, it DOES have an Euler circuit.'
+      },
+      {
+        title: 'Part B (2.5 Marks) — Rooted Binary Trees',
+        prompt: 'A full and balanced binary tree has L = 8 leaves. Find its height H. Also, if a tree has 12 vertices, how many edges does it have?',
+        answer: '1) For a full and balanced binary tree with L leaves:\nH = ⌈log₂(L)⌉ = ⌈log₂(8)⌉ = 3.\n\n2) By Theorem 2, any tree with N vertices has N − 1 edges:\n12 − 1 = 11 edges.'
+      }
+    ];
+
+    const OPEN_Q6 = [
+      {
+        title: 'Part A (2.5 Marks) — String Concatenation',
+        prompt: 'Let A = {0, 11} and B = {1, 10, 110}. Compute the concatenation set AB.',
+        answer: 'AB = {xy : x ∈ A and y ∈ B}.\nFor x = 0: 01, 010, 0110\nFor x = 11: 111, 1110, 11110\n\nSo AB = {01, 010, 0110, 111, 1110, 11110}.'
+      },
+      {
+        title: 'Part B (2.5 Marks) — FSM Tuple & DFA Language',
+        prompt: '1) List the 6 components of an FSM with output M = (S, I, O, f, g, s₀).\n2) Explain the difference between f in a DFA and f in an NDFA.',
+        answer: '1) S = finite set of states, I = finite input alphabet, O = finite output alphabet, f = transition function (S × I → S), g = output function (S × I → O), s₀ = initial state.\n\n2) In a DFA, f: S × I → S assigns exactly ONE next state per (state, input) pair. In an NDFA, f: S × I → P(S) assigns a SET of possible next states.'
+      }
+    ];
+
+    // ---------- EXAM RENDERING & GRADING ----------
+    let currentExam = { q1: [], q2: [], q3: [], q3Options: [] };
+    let timerSeconds = 90 * 60;
+    let timerRunning = true;
+    let timerInterval = null;
+
+    function renderTimer() {
+      const m = Math.floor(timerSeconds / 60).toString().padStart(2, '0');
+      const s = (timerSeconds % 60).toString().padStart(2, '0');
+      document.getElementById('examTimer').textContent = `${m}:${s}`;
+    }
+
+    function startTimer() {
+      clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (timerRunning && timerSeconds > 0) {
+          timerSeconds--;
+          renderTimer();
+        }
+      }, 1000);
+    }
+
+    document.getElementById('toggleTimerBtn').addEventListener('click', (e) => {
+      timerRunning = !timerRunning;
+      e.target.textContent = timerRunning ? 'Pause' : 'Resume';
+    });
+
+    function buildOpenSection(containerId, items) {
+      const el = document.getElementById(containerId);
+      el.innerHTML = items.map((item, idx) => `
+        <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/50 space-y-3">
+          <div class="font-bold text-uoh-navy dark:text-uoh-gold text-sm">${item.title}</div>
+          <p class="text-sm text-slate-800 dark:text-slate-200 leading-relaxed">${item.prompt}</p>
+          <textarea rows="3" placeholder="Write your solution draft here..."
+            class="w-full rounded-lg p-2.5 text-sm bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-uoh-gold"></textarea>
+          <button type="button" onclick="document.getElementById('${containerId}_ans_${idx}').classList.toggle('hidden')"
+            class="px-3 py-1.5 rounded-lg bg-uoh-navy/10 dark:bg-uoh-gold/20 text-uoh-navy dark:text-uoh-gold text-xs font-bold hover:opacity-80 transition">
+            👁 Toggle Model Answer
+          </button>
+          <pre id="${containerId}_ans_${idx}" class="hidden whitespace-pre-wrap font-sans text-xs sm:text-sm p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-300 dark:border-emerald-800 text-emerald-900 dark:text-emerald-200">${item.answer}</pre>
+        </div>
+      `).join('');
+    }
+
+    function generateNewExam() {
+      currentExam.q1 = shuffle(MCQ_BANK).slice(0, 10).map(item => {
+        const correctText = item.options[item.ans];
+        const shuffledOpts = shuffle(item.options);
+        return { ...item, options: shuffledOpts, ans: shuffledOpts.indexOf(correctText) };
+      });
+      currentExam.q2 = shuffle(TF_BANK).slice(0, 10);
+      currentExam.q3 = shuffle(MATCH_BANK).slice(0, 10);
+      currentExam.q3Options = shuffle(currentExam.q3.map(m => m.b));
+
+      // Render Q1
+      document.getElementById('examQ1Container').innerHTML = currentExam.q1.map((item, i) => `
+        <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/40" id="q1_card_${i}">
+          <div class="flex items-start justify-between gap-2 mb-2">
+            <p class="font-semibold text-sm sm:text-base"><span class="text-uoh-navy dark:text-uoh-gold font-extrabold">${i + 1}.</span> ${item.q}</p>
+            <span class="shrink-0 text-[10px] px-2 py-0.5 rounded-full bg-slate-200 dark:bg-slate-700 font-semibold">${item.ch}</span>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-2 mt-2">
+            ${item.options.map((opt, j) => `
+              <label class="flex items-center gap-2 p-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 cursor-pointer hover:border-uoh-gold text-sm transition">
+                <input type="radio" name="q1_${i}" value="${j}" class="accent-[#002147]" />
+                <span>${opt}</span>
+              </label>
+            `).join('')}
+          </div>
+          <div id="q1_fb_${i}" class="hidden mt-2 text-xs font-medium p-2 rounded-lg"></div>
+        </div>
+      `).join('');
+
+      // Render Q2
+      document.getElementById('examQ2Container').innerHTML = currentExam.q2.map((item, i) => `
+        <div class="p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3" id="q2_card_${i}">
+          <div class="text-sm">
+            <span class="font-extrabold text-uoh-navy dark:text-uoh-gold">${i + 1}.</span> ${item.s}
+            <div id="q2_fb_${i}" class="hidden mt-1 text-xs font-medium"></div>
+          </div>
+          <div class="flex items-center gap-3 shrink-0">
+            <label class="flex items-center gap-1.5 text-sm font-semibold cursor-pointer">
+              <input type="radio" name="q2_${i}" value="true" class="accent-emerald-600" /> True
+            </label>
+            <label class="flex items-center gap-1.5 text-sm font-semibold cursor-pointer">
+              <input type="radio" name="q2_${i}" value="false" class="accent-rose-600" /> False
+            </label>
+          </div>
+        </div>
+      `).join('');
+
+      // Render Q3
+      document.getElementById('examQ3Container').innerHTML = `
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left border-collapse">
+            <thead>
+              <tr class="border-b-2 border-uoh-gold/60 text-uoh-navy dark:text-uoh-gold">
+                <th class="py-2 pr-4 font-bold">#</th>
+                <th class="py-2 pr-4 font-bold">Column A (Term / Theorem)</th>
+                <th class="py-2 font-bold">Column B (Select Matching Definition)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+              ${currentExam.q3.map((item, i) => `
+                <tr>
+                  <td class="py-3 pr-4 font-bold text-slate-500">${i + 1}</td>
+                  <td class="py-3 pr-4 font-semibold">${item.a}</td>
+                  <td class="py-3">
+                    <select id="q3_sel_${i}" class="w-full rounded-lg p-2 bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-uoh-gold">
+                      <option value="">-- Choose match --</option>
+                      ${currentExam.q3Options.map(opt => `<option value="${opt.replace(/"/g, '&quot;')}">${opt}</option>`).join('')}
+                    </select>
+                    <div id="q3_fb_${i}" class="hidden mt-1 text-xs font-medium"></div>
+                  </td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+
+      buildOpenSection('examQ4Container', OPEN_Q4);
+      buildOpenSection('examQ5Container', OPEN_Q5);
+      buildOpenSection('examQ6Container', OPEN_Q6);
+
+      document.getElementById('examScoreCard').classList.add('hidden');
+      timerSeconds = 90 * 60;
+      timerRunning = true;
+      document.getElementById('toggleTimerBtn').textContent = 'Pause';
+      renderTimer();
+      startTimer();
+    }
+
+    document.getElementById('newExamBtn').addEventListener('click', () => {
+      generateNewExam();
+      showToast('New randomized Final Exam generated!');
+    });
+
+    document.getElementById('gradeExamBtn').addEventListener('click', () => {
+      let s1 = 0, s2 = 0, s3 = 0;
+
+      // Grade Q1
+      currentExam.q1.forEach((item, i) => {
+        const chosen = document.querySelector(`input[name="q1_${i}"]:checked`);
+        const fb = document.getElementById(`q1_fb_${i}`);
+        fb.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-800', 'bg-rose-100', 'text-rose-800', 'dark:bg-emerald-950/50', 'dark:text-emerald-200', 'dark:bg-rose-950/50', 'dark:text-rose-200');
+        if (chosen && parseInt(chosen.value, 10) === item.ans) {
+          s1++;
+          fb.textContent = `✓ Correct! ${item.exp}`;
+          fb.classList.add('bg-emerald-100', 'text-emerald-800', 'dark:bg-emerald-950/50', 'dark:text-emerald-200');
+        } else {
+          fb.textContent = `✗ Incorrect. Correct answer: "${item.options[item.ans]}". ${item.exp}`;
+          fb.classList.add('bg-rose-100', 'text-rose-800', 'dark:bg-rose-950/50', 'dark:text-rose-200');
+        }
+      });
+
+      // Grade Q2
+      currentExam.q2.forEach((item, i) => {
+        const chosen = document.querySelector(`input[name="q2_${i}"]:checked`);
+        const fb = document.getElementById(`q2_fb_${i}`);
+        fb.classList.remove('hidden', 'text-emerald-600', 'text-rose-600', 'dark:text-emerald-400', 'dark:text-rose-400');
+        if (chosen && (chosen.value === 'true') === item.ans) {
+          s2++;
+          fb.textContent = `✓ Correct! ${item.exp}`;
+          fb.classList.add('text-emerald-600', 'dark:text-emerald-400');
+        } else {
+          fb.textContent = `✗ Answer: ${item.ans ? 'True' : 'False'}. ${item.exp}`;
+          fb.classList.add('text-rose-600', 'dark:text-rose-400');
+        }
+      });
+
+      // Grade Q3
+      currentExam.q3.forEach((item, i) => {
+        const val = document.getElementById(`q3_sel_${i}`).value;
+        const fb = document.getElementById(`q3_fb_${i}`);
+        fb.classList.remove('hidden', 'text-emerald-600', 'text-rose-600', 'dark:text-emerald-400', 'dark:text-rose-400');
+        if (val === item.b) {
+          s3++;
+          fb.textContent = '✓ Correct match!';
+          fb.classList.add('text-emerald-600', 'dark:text-emerald-400');
+        } else {
+          fb.textContent = `✗ Correct match: ${item.b}`;
+          fb.classList.add('text-rose-600', 'dark:text-rose-400');
+        }
+      });
+
+      const total = s1 + s2 + s3;
+      document.getElementById('examScoreBreakdown').textContent = `Q1 (MCQs): ${s1}/10  •  Q2 (True/False): ${s2}/10  •  Q3 (Matching): ${s3}/10`;
+      document.getElementById('examScoreTotal').textContent = `${total} / 30`;
+      document.getElementById('examScoreCard').classList.remove('hidden');
+      document.getElementById('examScoreCard').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      showToast(`Graded! Objective Score: ${total} / 30`);
+    });
+
+    // ---------- INFINITE LOOP PRACTICE ENGINE ----------
+    let activeChapterFilter = 'All';
+    let practiceStats = { streak: 0, correct: 0, solved: 0 };
+    let currentPracticeQ = null;
+    let practiceAnswered = false;
+
+    function renderChapterFilters() {
+      const all = ['All', ...CHAPTERS];
+      document.getElementById('chapterFilters').innerHTML = all.map(ch => `
+        <button type="button" data-filter="${ch}"
+          class="filter-chip px-3 py-1.5 rounded-full text-xs font-semibold border transition ${
+            ch === activeChapterFilter
+              ? 'bg-uoh-navy text-uoh-gold border-uoh-navy'
+              : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:border-uoh-gold'
+          }">${ch}</button>
+      `).join('');
+
+      document.querySelectorAll('.filter-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeChapterFilter = btn.dataset.filter;
+          renderChapterFilters();
+          loadNextPracticeQuestion();
+        });
+      });
+    }
+
+    function updatePracticeStatsUI() {
+      document.getElementById('practiceStreak').textContent = `🔥 ${practiceStats.streak}`;
+      const acc = practiceStats.solved === 0 ? 0 : Math.round((practiceStats.correct / practiceStats.solved) * 100);
+      document.getElementById('practiceAccuracy').textContent = `${acc}%`;
+      document.getElementById('practiceSolved').textContent = practiceStats.solved;
+    }
+
+    function loadNextPracticeQuestion() {
+      practiceAnswered = false;
+      let pool = MCQ_BANK.map(q => ({ ...q, kind: 'MCQ' }));
+      if (activeChapterFilter !== 'All') {
+        pool = pool.filter(q => q.ch === activeChapterFilter);
+      }
+      const picked = pool[Math.floor(Math.random() * pool.length)];
+      const correctText = picked.options[picked.ans];
+      const shuffledOpts = shuffle(picked.options);
+      currentPracticeQ = { ...picked, options: shuffledOpts, ans: shuffledOpts.indexOf(correctText) };
+
+      document.getElementById('practiceBadge').textContent = currentPracticeQ.ch;
+      document.getElementById('practiceTypeBadge').textContent = 'Multiple Choice';
+      document.getElementById('practiceQuestionText').textContent = currentPracticeQ.q;
+      document.getElementById('practiceFeedback').classList.add('hidden');
+
+      document.getElementById('practiceOptions').innerHTML = currentPracticeQ.options.map((opt, idx) => `
+        <button type="button" data-idx="${idx}"
+          class="practice-opt w-full text-left p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:border-uoh-gold text-sm sm:text-base font-medium transition">
+          <span class="inline-block w-6 font-bold text-uoh-navy dark:text-uoh-gold">${String.fromCharCode(65 + idx)}.</span> ${opt}
+        </button>
+      `).join('');
+
+      document.querySelectorAll('.practice-opt').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (practiceAnswered) return;
+          practiceAnswered = true;
+          const idx = parseInt(btn.dataset.idx, 10);
+          const isRight = idx === currentPracticeQ.ans;
+          practiceStats.solved++;
+          if (isRight) {
+            practiceStats.correct++;
+            practiceStats.streak++;
+            btn.classList.add('border-emerald-500', 'bg-emerald-50', 'dark:bg-emerald-950/40');
+          } else {
+            practiceStats.streak = 0;
+            btn.classList.add('border-rose-500', 'bg-rose-50', 'dark:bg-rose-950/40');
+            document.querySelector(`.practice-opt[data-idx="${currentPracticeQ.ans}"]`).classList.add('border-emerald-500', 'bg-emerald-50', 'dark:bg-emerald-950/40');
+          }
+          const fb = document.getElementById('practiceFeedback');
+          fb.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-300', 'text-emerald-900', 'bg-rose-50', 'border-rose-300', 'text-rose-900', 'dark:bg-emerald-950/40', 'dark:text-emerald-200', 'dark:bg-rose-950/40', 'dark:text-rose-200');
+          if (isRight) {
+            fb.classList.add('bg-emerald-50', 'border-emerald-300', 'text-emerald-900', 'dark:bg-emerald-950/40', 'dark:text-emerald-200');
+            fb.innerHTML = `<strong>✅ Correct!</strong> ${currentPracticeQ.exp}`;
+          } else {
+            fb.classList.add('bg-rose-50', 'border-rose-300', 'text-rose-900', 'dark:bg-rose-950/40', 'dark:text-rose-200');
+            fb.innerHTML = `<strong>❌ Not quite.</strong> ${currentPracticeQ.exp}`;
+          }
+          updatePracticeStatsUI();
+        });
+      });
+    }
+
+    document.getElementById('nextPracticeBtn').addEventListener('click', loadNextPracticeQuestion);
+    document.getElementById('resetPracticeBtn').addEventListener('click', () => {
+      practiceStats = { streak: 0, correct: 0, solved: 0 };
+      updatePracticeStatsUI();
+      showToast('Practice stats reset.');
+    });
+
+    // ---------- CHAPTERS 1-6 SUMMARY REFERENCE ----------
+    const SUMMARY_DATA = [
+      {
+        ch: 'Chapter 1: Logic & Quantifiers',
+        items: [
+          ['Proposition', 'A declarative sentence that is either true (T) or false (F), but not both.'],
+          ['Implication (p → q)', 'False ONLY when p is True and q is False. Contrapositive: ¬q → ¬p (equivalent). Converse: q → p. Inverse: ¬p → ¬q.'],
+          ['De Morgan\'s Laws', '¬(p ∧ q) ≡ ¬p ∨ ¬q   and   ¬(p ∨ q) ≡ ¬p ∧ ¬q.'],
+          ['Quantifiers', '∀x P(x) means "for all x". ∃x P(x) means "there exists an x". Negation: ¬∀x P(x) ≡ ∃x ¬P(x) and ¬∃x P(x) ≡ ∀x ¬P(x).']
+        ]
+      },
+      {
+        ch: 'Chapter 2: Sets, Functions, Relations & Sequences',
+        items: [
+          ['Power Set', 'If |A| = n, then |P(A)| = 2^n.'],
+          ['Functions', 'Injective (1-to-1): f(a) = f(b) ⇒ a = b. Surjective (onto): every y ∈ B has a pre-image. Bijective: both injective and surjective.'],
+          ['Equivalence Relation', 'Reflexive, symmetric, and transitive.'],
+          ['Partial Order', 'Reflexive, antisymmetric, and transitive.'],
+          ['Arithmetic Sum', 'Σ(k=1 to n) k = n(n + 1)/2.']
+        ]
+      },
+      {
+        ch: 'Chapter 3: Proofs, Induction & Recursion',
+        items: [
+          ['Direct Proof', 'Assume p is true and deduce q using definitions and axioms.'],
+          ['Proof by Contradiction', 'Assume ¬q and derive a contradiction (e.g., r ∧ ¬r).'],
+          ['Mathematical Induction', '1) Basis step: prove P(1). 2) Inductive step: assume P(k) and prove P(k + 1).'],
+          ['Strong Induction', 'Inductive hypothesis assumes P(1), P(2), ..., P(k) are all true to prove P(k + 1).']
+        ]
+      },
+      {
+        ch: 'Chapter 4: Number Theory & Modular Arithmetic',
+        items: [
+          ['Divisibility (a | b)', 'a divides b if there exists an integer c such that b = a·c (with a ≠ 0).'],
+          ['Division Algorithm', 'a = dq + r with unique integers q (quotient) and r (remainder), where 0 ≤ r < d.'],
+          ['Congruence mod m', 'a ≡ b (mod m) if and only if m divides (a − b).'],
+          ['Linear Congruential Generator', 'x_{n+1} = (a·x_n + c) mod m.'],
+          ['Shift / Caesar Cipher', 'Encrypt: f(p) = (p + k) mod 26. Decrypt: f⁻¹(p) = (p − k) mod 26. (Caesar uses k = 3).'],
+          ['Hashing Function', 'h(k) = k mod m assigns a memory location from 0 to m − 1.']
+        ]
+      },
+      {
+        ch: 'Chapter 5: Graphs & Trees',
+        items: [
+          ['Graph Types', 'Simple (undirected, no loops/multi-edges), Multigraph (allows multi-edges), Pseudograph (allows multi-edges & loops), Directed Graph / Directed Multigraph.'],
+          ['Handshaking Theorem', 'For any undirected graph with e edges: Σ deg(v) = 2e. A loop counts twice toward vertex degree.'],
+          ['Euler Path / Circuit', 'Visits every EDGE once. Circuit requires ALL vertices even degree. Path (not circuit) requires EXACTLY 2 odd-degree vertices.'],
+          ['Hamilton Path / Circuit', 'Visits every VERTEX once. If G is a simple connected graph with n ≥ 3 and every deg(v) ≥ n/2, G has a Hamilton circuit.'],
+          ['Trees & Binary Trees', 'A tree is a connected undirected graph with no simple circuits. N vertices ⇒ N − 1 edges. Max leaves in binary tree of height H is 2^H. Full & balanced height: H = ⌈log₂ L⌉.']
+        ]
+      },
+      {
+        ch: 'Chapter 6: Finite State Machines (FSM)',
+        items: [
+          ['FSM with Output', 'M = (S, I, O, f, g, s₀): States S, Input alphabet I, Output alphabet O, transition f(state, input) → state, output g(state, input) → output, start state s₀.'],
+          ['String Concatenation', 'AB = {xy : x ∈ A and y ∈ B}. Note that AB ≠ BA in general.'],
+          ['DFA', 'M = (S, I, f, s₀, F) with no output. Transition f: S × I → S gives a UNIQUE next state. Final states F are drawn with double circles.'],
+          ['NDFA', 'M = (S, I, f, s₀, F) where f: S × I → P(S) maps a (state, input) pair to a SET of possible next states.'],
+          ['Language Recognition', 'A string x is accepted if f(s₀, x) ∈ F. L(M) is the set of all strings accepted by M.']
+        ]
+      }
+    ];
+
+    function renderSummary(filterText = '') {
+      const q = filterText.trim().toLowerCase();
+      const html = SUMMARY_DATA.map((section, idx) => {
+        const filteredItems = section.items.filter(([t, d]) =>
+          !q || section.ch.toLowerCase().includes(q) || t.toLowerCase().includes(q) || d.toLowerCase().includes(q)
+        );
+        if (filteredItems.length === 0) return '';
+        return `
+          <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 overflow-hidden">
+            <button type="button" onclick="document.getElementById('sum_body_${idx}').classList.toggle('hidden')"
+              class="w-full px-5 py-3.5 bg-uoh-navy text-white flex items-center justify-between text-left font-bold text-sm sm:text-base hover:bg-uoh-navyLight transition">
+              <span>${section.ch}</span>
+              <span class="text-uoh-gold text-xs">${filteredItems.length} key items ▾</span>
+            </button>
+            <div id="sum_body_${idx}" class="p-5 grid sm:grid-cols-2 gap-3">
+              ${filteredItems.map(([term, desc]) => `
+                <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                  <div class="font-bold text-uoh-navy dark:text-uoh-gold text-sm mb-1">${term}</div>
+                  <div class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">${desc}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+      document.getElementById('summaryContainer').innerHTML = html || `<div class="text-center py-8 text-slate-500">No matching terms found for "${filterText}".</div>`;
+    }
+
+    document.getElementById('summarySearch').addEventListener('input', (e) => renderSummary(e.target.value));
+
+    // ---------- INITIALIZE ON LOAD ----------
+    window.addEventListener('DOMContentLoaded', () => {
+      generateNewExam();
+      renderChapterFilters();
+      loadNextPracticeQuestion();
+      renderSummary();
+    });
+  </script>
+</body>
+</html>
